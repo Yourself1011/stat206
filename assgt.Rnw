@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\title{STAT206 Project}
+\author{Derek Gou, Daniel Zhang}
+
+\begin{document}
+\maketitle
+
+<<setup>>=
+#| include: false
+library(knitr)
+data <- mtcars
+mpg <- data$mpg
+fit <- lm(mpg ~ wt, data = data)
+@
+
+
+
+\end{document}
