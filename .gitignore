@@ -1,0 +1,7 @@
+*-concordance.tex
+*.aux
+*.fbd_latexmk
+*.flx
+*.log
+*.synctex.gz
+

@@ -15,14 +15,15 @@ spam_data <- read.csv("SpamDetection.csv")
 @
 
 \section{Spam Detection}
-a)
+\subsection{a)}
 <<a>>=
+#| include: false
 sender_score <- spam_data$SenderScore
-summary(sender_score)
-mean(sender_score)
-sd(sender_score)
-hist(sender_score)
 @
+
+The five number summary is \$expr{summary(sender_score)}, the mean is \$expr{mean(sender_score)}, and the standard deviation is \$expr{sd(sender_score)}
+
+Here is a histogram \$expr{hist(sender_score)}
 
 
 \end{document}

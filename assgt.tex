@@ -60,67 +60,13 @@
 
 
 
-\section{Summary}
+\section{Spam Detection}
+\subsection{a)}
 
-The data has 32 cars. Mean fuel economy is
-20.1 mpg, ranging from 10.4 to
-33.9.
 
-\begin{knitrout}
-\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{table}
+The five number summary is \$expr{summary(sender_score)}, the mean is \$expr{mean(sender_score)}, and the standard deviation is \$expr{sd(sender_score)}
 
-\caption{\label{tab:summary-table}First six cars}
-\centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & mpg & cyl & wt & hp\\
-\midrule
-Mazda RX4 & 21.0 & 6 & 2.620 & 110\\
-Mazda RX4 Wag & 21.0 & 6 & 2.875 & 110\\
-Datsun 710 & 22.8 & 4 & 2.320 & 93\\
-Hornet 4 Drive & 21.4 & 6 & 3.215 & 110\\
-Hornet Sportabout & 18.7 & 8 & 3.440 & 175\\
-\addlinespace
-Valiant & 18.1 & 6 & 3.460 & 105\\
-\bottomrule
-\end{tabular}
-\end{table}
+Here is a histogram \$expr{hist(sender_score)}
 
-\end{knitrout}
-
-Table~\ref{tab:summary-table} shows the first few rows.
-
-\section{Model}
-
-We fit
-\begin{equation}
-  \text{mpg}_i = \beta_0 + \beta_1 \,\text{wt}_i + \varepsilon_i
-  \label{eq:model}
-\end{equation}
-and get $\hat\beta_1 = -5.34$, so each extra
-1000 lbs costs about 5.3 mpg
-(Equation~\ref{eq:model}).
-
-\begin{knitrout}
-\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{figure}
-\includegraphics[width=\maxwidth]{figure/mpg-plot-1} \caption[Fuel economy against weight]{Fuel economy against weight.}\label{fig:mpg-plot}
-\end{figure}
-
-\end{knitrout}
-
-Figure~\ref{fig:mpg-plot} shows the fit.
-
-\section{Code shown in the output}
-
-\begin{knitrout}
-\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
-\begin{alltt}
-\hlkwd{summary}\hldef{(fit)}\hlopt{$}\hldef{r.squared}
-\end{alltt}
-\begin{verbatim}
-## [1] 0.7528328
-\end{verbatim}
-\end{kframe}
-\end{knitrout}
 
 \end{document}
