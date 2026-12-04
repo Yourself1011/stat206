@@ -61,12 +61,41 @@
 
 
 \section{Spam Detection}
-\subsection{a)}
+\subsection*{(a)}
 
 
-The five number summary is \$expr{summary(sender_score)}, the mean is \$expr{mean(sender_score)}, and the standard deviation is \$expr{sd(sender_score)}
 
-Here is a histogram \$expr{hist(sender_score)}
+The five number summary (min, $Q_1$, median, $Q_3$, max) is
+0, 0.565699, 0.7000316, 0.8341067, 1,
+the mean is 0.69,
+and the standard deviation is 0.19.
+
+Here is a histogram of the sender scores:
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}
+
+{\centering \includegraphics[width=\maxwidth]{figure/hist-1} 
+
+}
+
+
+\end{knitrout}
+
+While mean and median are very similar, the histogram is far from normally distributed, so the Normality assumption is not reasonable here
+
+\subsection*{(b)}
+
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}
+
+{\centering \includegraphics[width=\maxwidth]{figure/bplot-1} 
+
+}
+
+
+\end{knitrout}
 
 
 \end{document}

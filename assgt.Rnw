@@ -8,22 +8,43 @@
 \begin{document}
 \maketitle
 
-<<setup>>=
-#| include: false
+<<setup, include=FALSE>>=
 library(knitr)
 spam_data <- read.csv("SpamDetection.csv")
 @
 
 \section{Spam Detection}
-\subsection{a)}
-<<a>>=
-#| include: false
+\subsection*{(a)}
+
+<<a, include=FALSE>>=
 sender_score <- spam_data$SenderScore
 @
 
-The five number summary is \$expr{summary(sender_score)}, the mean is \$expr{mean(sender_score)}, and the standard deviation is \$expr{sd(sender_score)}
+The five number summary (min, $Q_1$, median, $Q_3$, max) is
+\Sexpr{fivenum(sender_score)},
+the mean is \Sexpr{round(mean(sender_score), 2)},
+and the standard deviation is \Sexpr{round(sd(sender_score), 2)}.
 
-Here is a histogram \$expr{hist(sender_score)}
+Here is a histogram of the sender scores:
+
+<<hist, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+hist(sender_score, main = "Histogram of Sender Score",
+     xlab = "Sender Score")
+@
+
+While mean and median are very similar, the histogram is far from normally distributed, so the Normality assumption is not reasonable here
+
+\subsection*{(b)}
+<<b, include=FALSE>>=
+spam <- spam_data$SenderScore[spam_data$IsSpam == 1]
+not_spam <- spam_data$SenderScore[spam_data$IsSpam == 0]
+@
+
+<<bplot, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+boxplot(spam, not_spam, main = "Box Plot of Sender Score by Spam Flag", names = c("Spam", "Not Spam"), outline = FALSE)
+@
+
+
 
 
 \end{document}
