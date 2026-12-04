@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796423903.52929 "assgt.tex" "assgt.pdf" "assgt" 1796423903.74089 0
+["pdflatex"] 1796424203.78316 "assgt.tex" "assgt.pdf" "assgt" 1796424203.97967 0
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty" 1780258940 2222 19e175673ef879f3f232f36ac15767a8 ""
   "/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty" 1780258940 4173 c36014b45333fb59a0b1c1ba84df10f4 ""
@@ -26,9 +26,9 @@
   "/usr/local/texlive/2026basic/texmf-dist/web2c/texmf.cnf" 1782667392 43815 bcd8835056a2dfac260166a1c9541261 ""
   "/usr/local/texlive/2026basic/texmf-var/web2c/xetex/xelatex.fmt" 1796422773 5483873 3383586c07abbb4eb0bd62ba0a11f83d ""
   "/usr/local/texlive/2026basic/texmf.cnf" 1772405582 628 bbc09d6d38872d53c11bb48dc9b14e88 ""
-  "assgt.aux" 1796423903.68446 718 8bbee6833c5c1103eaf2dba8ff13a484 "pdflatex"
-  "assgt.tex" 1796423903.43542 3553 15565538b68892d5f0f2ee07a2876214 ""
-  "figure/mpg-plot-1.pdf" 1796423903.42911 6298 02c7e656f712a4b904ac0eef6b3df6b0 ""
+  "assgt.aux" 1796424203.9004 718 8bbee6833c5c1103eaf2dba8ff13a484 "pdflatex"
+  "assgt.tex" 1796424203.48181 3553 15565538b68892d5f0f2ee07a2876214 ""
+  "figure/mpg-plot-1.pdf" 1796424203.47196 6298 63ebb4cf6089209ad38a33208fcf1997 ""
   (generated)
   "assgt.aux"
   "assgt.fls"

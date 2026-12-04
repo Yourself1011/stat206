@@ -11,11 +11,18 @@
 <<setup>>=
 #| include: false
 library(knitr)
-data <- mtcars
-mpg <- data$mpg
-fit <- lm(mpg ~ wt, data = data)
+spam_data <- read.csv("SpamDetection.csv")
 @
 
+\section{Spam Detection}
+a)
+<<a>>=
+sender_score <- spam_data$SenderScore
+summary(sender_score)
+mean(sender_score)
+sd(sender_score)
+hist(sender_score)
+@
 
 
 \end{document}
