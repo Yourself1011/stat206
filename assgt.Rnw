@@ -12,6 +12,7 @@
 library(knitr)
 spam_data <- read.csv("SpamDetection.csv")
 cars_data <- read.csv("Cars.csv")
+cars_data$Origin <- factor(cars_data$Origin, levels = c(1, 2, 3), labels = c("American", "European", "Japanese"))
 @
 
 \section{Spam Detection}
@@ -84,7 +85,60 @@ boxplot(mpg ~ Origin,
         main = "MPG by Origin",
         xlab = "Origin",
         ylab = "Miles Per Gallon")
+means <- tapply(cars_data$mpg, cars_data$Origin, mean, na.rm = TRUE)
+points(1:length(means), means, pch = 19, col = "red", cex = 1.3)
+legend("topleft", legend = "Sample mean", pch = 19, col = "red", bty = "n")
+@
+The plots suggest a difference in average mpg between the three origins. This is most clear between American and European cars, where the sample means are vastly different, and the boxes in the box plots do not overlap. 
+
+\subsection{(d)}
+<<2d, include=FALSE>>=
+    modeli <- lm(mpg ~ Origin, data = cars_data)
+    modelii <- lm(mpg ~ Origin + Cylinders, data = cars_data)
+    modeliii <- lm(mpg ~ Origin + Cylinders + Acceleration, data = cars_data)
 @
 
+The fitted linear regression models are as follows:
+
+\textbf{Model i:}
+<<modeli-summary, echo=FALSE>>=
+summary(modeli)
+@
+
+\textbf{Model ii:}
+<<modelii-summary, echo=FALSE>>=
+summary(modelii)
+@
+
+\textbf{Model iii:}
+<<modeliii-summary, echo=FALSE>>=
+summary(modeliii)
+@
+
+\subsection{(e)}
+Model iii is the best model, with an adjusted $R^2$ value of 0.6244, compared to 0.3295 for model i and 0.6227 for model ii. 
+
+\subsection{(f)}
+\begin{itemize}
+    \item Intercept (36.08): the estimated mean mpg for an American car with 0 cylinders and 0 acceleration. This has no practical meaning, since no car has these values.
+    \item OriginEuropean (1.30): holding cylinders and acceleration constant, European cars average 1.30 mpg more than American cars.
+    \item OriginJapanese (3.80): holding cylinders and acceleration constant, Japanese cars average 3.80 mpg more than American cars.
+    \item Cylinders ($-2.97$): holding origin and acceleration constant, each additional cylinder decreases mean mpg by 2.97.
+    \item Acceleration (0.17): holding origin and cylinders constant, each one-unit increase in acceleration increases mean mpg by 0.17.
+\end{itemize}
+
+\subsection{(g)}
+<<modeliii, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+plot(modeliii, which = 1)
+plot(modeliii, which = 2)
+@
+\begin{itemize}
+    \item Clusters: the residuals vs.\ fitted plot shows clusters because the fitted values are mainly determined by the number of cylinders (8-cylinder cars near 15 mpg, 6-cylinder near 21, and 4-cylinder near 27--31).
+    \item Linearity: the red line stays close to 0 with no clear curve, so this assumption appears reasonable.
+    \item Constant variance: the spread of the residuals increases with the fitted values, from about $\pm 5$ for 8-cylinder cars to about $\pm 15$ for 4-cylinder cars. This shape suggests the assumption is incorrect.
+    \item Normality: in the Q-Q plot, the residuals follow the line closely in the middle but deviate in the tails, so this assumption is somewhat reasonable.
+    \item Outliers: observations 112, 323 and 388 have unusually large residuals and may be outliers.
+    \item Overall: linearity appears reasonable, but could be incorrect because of the non-constant variance and the Q-Q plot tails.
+\end{itemize}
 
 \end{document}
