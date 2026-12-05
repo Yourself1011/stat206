@@ -317,39 +317,39 @@ The fitted linear regression models are as follows:
 \begin{verbatim}
 ## 
 ## Call:
-## lm(formula = mpg ~ Origin + Cylinders + Acceleration, data = cars_data)
+## lm(formula = mpg ~ Origin + Cylinders + Weight, data = cars_data)
 ## 
 ## Residuals:
 ##      Min       1Q   Median       3Q      Max 
-## -15.2662  -2.8799  -0.3746   2.0334  16.8449 
+## -13.7066  -2.8039  -0.1795   2.2218  15.6847 
 ## 
 ## Coefficients:
-##                Estimate Std. Error t value Pr(>|t|)    
-## (Intercept)     36.0818     2.3984  15.044  < 2e-16 ***
-## OriginEuropean   1.3042     0.7469   1.746   0.0816 .  
-## OriginJapanese   3.8017     0.7311   5.200 3.21e-07 ***
-## Cylinders       -2.9672     0.1999 -14.843  < 2e-16 ***
-## Acceleration     0.1692     0.1017   1.663   0.0970 .  
+##                  Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)    44.0553776  1.1128498  39.588  < 2e-16 ***
+## OriginEuropean  0.9028993  0.6663905   1.355 0.176225    
+## OriginJapanese  2.2166743  0.6624830   3.346 0.000899 ***
+## Cylinders      -0.6112175  0.2909596  -2.101 0.036304 *  
+## Weight         -0.0059943  0.0005835 -10.272  < 2e-16 ***
 ## ---
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 ## 
-## Residual standard error: 4.79 on 393 degrees of freedom
-## Multiple R-squared:  0.6282,	Adjusted R-squared:  0.6244 
-## F-statistic:   166 on 4 and 393 DF,  p-value: < 2.2e-16
+## Residual standard error: 4.268 on 393 degrees of freedom
+## Multiple R-squared:  0.7048,	Adjusted R-squared:  0.7018 
+## F-statistic: 234.6 on 4 and 393 DF,  p-value: < 2.2e-16
 \end{verbatim}
 \end{kframe}
 \end{knitrout}
 
 \subsection{(e)}
-Model iii is the best model, with an adjusted $R^2$ value of 0.6244, compared to 0.3295 for model i and 0.6227 for model ii. 
+Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to 0.3295 for model i and 0.6227 for model ii. 
 
 \subsection{(f)}
 \begin{itemize}
-    \item Intercept (36.08): the estimated mean mpg for an American car with 0 cylinders and 0 acceleration. This has no practical meaning, since no car has these values.
-    \item OriginEuropean (1.30): holding cylinders and acceleration constant, European cars average 1.30 mpg more than American cars.
-    \item OriginJapanese (3.80): holding cylinders and acceleration constant, Japanese cars average 3.80 mpg more than American cars.
-    \item Cylinders ($-2.97$): holding origin and acceleration constant, each additional cylinder decreases mean mpg by 2.97.
-    \item Acceleration (0.17): holding origin and cylinders constant, each one-unit increase in acceleration increases mean mpg by 0.17.
+    \item Intercept (44.06): the estimated mean mpg for an American car with 0 cylinders and 0 weight. This has no practical meaning, since no car has these values.
+    \item OriginEuropean (0.90): holding cylinders and weight constant, European cars average 0.90 mpg more than American cars.
+    \item OriginJapanese (2.22): holding cylinders and weight constant, Japanese cars average 2.22 mpg more than American cars.
+    \item Cylinders ($-0.61$): holding origin and weight constant, each additional cylinder decreases mean mpg by 0.61.
+    \item Weight ($-0.006$): holding origin and cylinders constant, each one-unit increase in weight decreases mean mpg by 0.006.
 \end{itemize}
 
 \subsection{(g)}

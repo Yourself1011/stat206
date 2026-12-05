@@ -159,7 +159,7 @@ The plots suggest that Japanese cars are the most fuel-efficient, followed by Eu
 <<2d, include=FALSE>>=
     modeli <- lm(mpg ~ Origin, data = cars_data)
     modelii <- lm(mpg ~ Origin + Cylinders, data = cars_data)
-    modeliii <- lm(mpg ~ Origin + Cylinders + Acceleration, data = cars_data)
+    modeliii <- lm(mpg ~ Origin + Cylinders + Weight, data = cars_data)
 @
 
 The fitted linear regression models are as follows:
@@ -180,15 +180,15 @@ summary(modeliii)
 @
 
 \subsection{(e)}
-Model iii is the best model, with an adjusted $R^2$ value of 0.6244, compared to 0.3295 for model i and 0.6227 for model ii. 
+Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to 0.3295 for model i and 0.6227 for model ii. 
 
 \subsection{(f)}
 \begin{itemize}
-    \item Intercept (36.08): the estimated mean mpg for an American car with 0 cylinders and 0 acceleration. This has no practical meaning, since no car has these values.
-    \item OriginEuropean (1.30): holding cylinders and acceleration constant, European cars average 1.30 mpg more than American cars.
-    \item OriginJapanese (3.80): holding cylinders and acceleration constant, Japanese cars average 3.80 mpg more than American cars.
-    \item Cylinders ($-2.97$): holding origin and acceleration constant, each additional cylinder decreases mean mpg by 2.97.
-    \item Acceleration (0.17): holding origin and cylinders constant, each one-unit increase in acceleration increases mean mpg by 0.17.
+    \item Intercept (44.06): the estimated mean mpg for an American car with 0 cylinders and 0 weight. This has no practical meaning, since no car has these values.
+    \item OriginEuropean (0.90): holding cylinders and weight constant, European cars average 0.90 mpg more than American cars.
+    \item OriginJapanese (2.22): holding cylinders and weight constant, Japanese cars average 2.22 mpg more than American cars.
+    \item Cylinders ($-0.61$): holding origin and weight constant, each additional cylinder decreases mean mpg by 0.61.
+    \item Weight ($-0.006$): holding origin and cylinders constant, each one-unit increase in weight decreases mean mpg by 0.006.
 \end{itemize}
 
 \subsection{(g)}
