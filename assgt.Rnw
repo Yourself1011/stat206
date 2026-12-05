@@ -23,8 +23,8 @@ sender_score <- spam_data$SenderScore
 
 The five number summary (min, $Q_1$, median, $Q_3$, max) is
 \Sexpr{fivenum(sender_score)},
-the mean is \Sexpr{round(mean(sender_score), 2)},
-and the standard deviation is \Sexpr{round(sd(sender_score), 2)}.
+the mean is \Sexpr{mean(sender_score)},
+and the standard deviation is \Sexpr{sd(sender_score)}.
 
 Here is a histogram of the sender scores:
 
@@ -42,9 +42,73 @@ not_spam <- spam_data$SenderScore[spam_data$IsSpam == 0]
 @
 
 <<bplot, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
-boxplot(spam, not_spam, main = "Box Plot of Sender Score by Spam Flag", names = c("Spam", "Not Spam"), outline = FALSE)
+boxplot(spam, not_spam, main = "Box Plot of Sender Score by Spam Flag", names = c("Spam", "Not Spam"))
 @
 
+The median of Sender Score for non-spam emails is higher than for spam emails, but not significantly so. What is more significant is that the lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the model rarely misidentifies actual senders as spam.
+
+\subsection*{(c)}
+We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
+
+<<c, echo=FALSE>>=
+t.test(spam, not_spam, var.equal = FALSE, alternative="less")
+@
+
+Since $\text{p-value}<0.001$, we can say that there is very strong evidence against $H_0$, and very strong evidence for $H_A$, meaning that the average Sender Score for spam emails is very likely to be lower than the average Sender Score for non-spam emails
+
+\subsection*{(d)}
+<<d, include=FALSE>>=
+num_words <- spam_data$NumWords
+spam_words <- spam_data$NumWords[spam_data$IsSpam == 1]
+not_spam_words <- spam_data$NumWords[spam_data$IsSpam == 0]
+@
+
+The five number summary (min, $Q_1$, median, $Q_3$, max) is
+\Sexpr{fivenum(num_words)},
+the mean is \Sexpr{mean(num_words)},
+and the standard deviation is \Sexpr{sd(num_words)}.
+
+Here is a histogram of the number of words:
+<<hist_num_words, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+hist(num_words, main = "Histogram of Number of Words",
+     xlab = "Number of Words")
+@
+
+From the histogram, this is not normally distributed, and is closer to uniformly distributed, even though mean and median are again very similar
+
+<<bplot_words, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+boxplot(spam_words, not_spam_words, main = "Box Plot of Number of Words by Spam Flag", names = c("Spam", "Not Spam"))
+@
+
+The median of number of words for spam and non-spam emails is approximately the same. In fact, the quartiles, max, and min are also nearly the same.
+
+
+We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
+
+<<ttest_words, echo=FALSE>>=
+t.test(spam_words, not_spam_words, var.equal = FALSE, alternative="less")
+@
+
+Since $\text{p-value}>0.1$, we can say that there is no evidence against $H_0$, so we cannot conclude any correlation between spam and number of words
+
+\subsection*{(e)}
+<<freq_table, echo=FALSE>>=
+tab <- table(factor(spam_data$IsSpam, levels = c(0, 1), labels = c("Not Spam", "Spam")), factor(spam_data$AllCaps, levels = c(0, 1), labels = c("Not All Caps", "All Caps")))
+tab
+spam_caps <- tab["Spam", "All Caps"]
+spam_nocaps <- tab["Spam", "Not All Caps"]
+nospam_caps <- tab["Not Spam", "All Caps"]
+nospam_nocaps <- tab["Not Spam", "Not All Caps"]
+relative_risk <- (spam_caps/(nospam_caps+spam_caps))/(spam_nocaps/(nospam_nocaps+spam_nocaps))
+@
+
+Risk of spam with all caps: $\frac{\Sexpr{spam_caps}}{\Sexpr{nospam_caps}+\Sexpr{spam_caps}}=\Sexpr{spam_caps/(nospam_caps+spam_caps)}$
+
+Risk of spam with not all caps: $\frac{\Sexpr{spam_nocaps}}{\Sexpr{nospam_nocaps}+\Sexpr{spam_nocaps}}=\Sexpr{spam_nocaps/(nospam_nocaps+spam_nocaps)}$
+
+Relative risk of spam with all caps vs without all caps: $\frac{\Sexpr{spam_caps/(nospam_caps+spam_caps)}}{\Sexpr{spam_nocaps/(nospam_nocaps+spam_nocaps)}}=\Sexpr{relative_risk}$
+
+An email in all caps is spam $\Sexpr{relative_risk}$ times more frequently than an email that is not in all caps
 
 \section{Cars}
 \subsection{(a)}
@@ -85,6 +149,5 @@ boxplot(mpg ~ Origin,
         xlab = "Origin",
         ylab = "Miles Per Gallon")
 @
-
 
 \end{document}
