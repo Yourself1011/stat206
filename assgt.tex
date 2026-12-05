@@ -67,8 +67,8 @@
 
 The five number summary (min, $Q_1$, median, $Q_3$, max) is
 0, 0.565699, 0.7000316, 0.8341067, 1,
-the mean is 0.69,
-and the standard deviation is 0.19.
+the mean is 0.6939004,
+and the standard deviation is 0.1881957.
 
 Here is a histogram of the sender scores:
 
@@ -97,6 +97,106 @@ While mean and median are very similar, the histogram is far from normally distr
 
 \end{knitrout}
 
+The median of Sender Score for non-spam emails is higher than for spam emails, but not significantly so. What is more significant is that the lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the model rarely misidentifies actual senders as spam.
+
+\subsection*{(c)}
+We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+## 
+## 	Welch Two Sample t-test
+## 
+## data:  spam and not_spam
+## t = -10.155, df = 1723.3, p-value < 2.2e-16
+## alternative hypothesis: true difference in means is less than 0
+## 95 percent confidence interval:
+##         -Inf -0.04999951
+## sample estimates:
+## mean of x mean of y 
+## 0.6397155 0.6993855
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+Since $\text{p-value}<0.001$, we can say that there is very strong evidence against $H_0$, and very strong evidence for $H_A$, meaning that the average Sender Score for spam emails is very likely to be lower than the average Sender Score for non-spam emails
+
+\subsection*{(d)}
+
+
+The five number summary (min, $Q_1$, median, $Q_3$, max) is
+20, 65, 110, 155, 199,
+the mean is 109.7687237,
+and the standard deviation is 51.8784564.
+
+Here is a histogram of the number of words:
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}
+
+{\centering \includegraphics[width=\maxwidth]{figure/hist_num_words-1} 
+
+}
+
+
+\end{knitrout}
+
+From the histogram, this is not normally distributed, and is closer to uniformly distributed, even though mean and median are again very similar
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}
+
+{\centering \includegraphics[width=\maxwidth]{figure/bplot_words-1} 
+
+}
+
+
+\end{knitrout}
+
+The median of number of words for spam and non-spam emails is approximately the same. In fact, the quartiles, max, and min are also nearly the same.
+
+
+We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+## 
+## 	Welch Two Sample t-test
+## 
+## data:  spam_words and not_spam_words
+## t = -0.24505, df = 1813.8, p-value = 0.4032
+## alternative hypothesis: true difference in means is less than 0
+## 95 percent confidence interval:
+##      -Inf 1.988205
+## sample estimates:
+## mean of x mean of y 
+##  109.4529  109.8007
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+Since $\text{p-value}>0.1$, we can say that there is no evidence against $H_0$, so we cannot conclude any correlation between spam and number of words
+
+\subsection*{(e)}
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+##           
+##            Not All Caps All Caps
+##   Not Spam        13708     1169
+##   Spam             1074      432
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+Risk of spam with all caps: $\frac{432}{1169+432}=0.2698314$
+
+Risk of spam with not all caps: $\frac{1074}{13708+1074}=0.0726559$
+
+Relative risk of spam with all caps vs without all caps: $\frac{0.2698314}{0.0726559}=3.7138241$
+
+An email in all caps is spam $3.7138241$ times more frequently than an email that is not in all caps
 
 \section{Cars}
 \subsection{(a)}
