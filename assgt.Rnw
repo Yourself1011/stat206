@@ -11,6 +11,7 @@
 <<setup, include=FALSE>>=
 library(knitr)
 spam_data <- read.csv("SpamDetection.csv")
+cars_data <- read.csv("Cars.csv")
 @
 
 \section{Spam Detection}
@@ -45,6 +46,45 @@ boxplot(spam, not_spam, main = "Box Plot of Sender Score by Spam Flag", names = 
 @
 
 
+\section{Cars}
+\subsection{(a)}
+<<2a, include=FALSE>>=
+Cylinders <- cars_data$Cylinders
+Acceleration <- cars_data$Acceleration
+@
+
+<<plot, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+plot(Cylinders, Acceleration)
+@
+
+A possible concern for further investigation of a possible association between Cylinders and Acceleration is that Cylinders is a discrete quantity with a very small range, making a normal distribution somewhat inappropriate.
+
+\subsection{(b)}
+<<2b, include=FALSE>>=
+Cylinders <- cars_data$Cylinders
+Origin <- cars_data$Origin
+@
+
+<<table, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+table(Cylinders, Origin)
+@
+
+A couple trends to note are:
+\begin{itemize}
+    \item all 108 8-cylinder engines are American
+    \item European (69/79) and Japanese cars (63/70) are mostly 4-cylinder
+    \item all of the rare cylinder counts are concentrated in one country each, with all 5-cylinder cars all being European and 3-cylinder cars all being Japanese
+\end{itemize}
+
+\subsection{(c)}
+
+<<boxplot, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
+boxplot(mpg ~ Origin, 
+        data = cars_data,
+        main = "MPG by Origin",
+        xlab = "Origin",
+        ylab = "Miles Per Gallon")
+@
 
 
 \end{document}
