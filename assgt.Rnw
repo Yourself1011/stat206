@@ -34,7 +34,7 @@ hist(sender_score, main = "Histogram of Sender Score",
      xlab = "Sender Score")
 @
 
-While mean and median are very similar, the histogram is far from normally distributed, so the Normality assumption is not reasonable here
+While mean and median are very similar, the histogram is far from normally distributed, with a left skew, and many scores of exactly 1, so the Normality assumption is not reasonable here
 
 \subsection*{(b)}
 <<b, include=FALSE>>=
@@ -46,12 +46,12 @@ not_spam <- spam_data$SenderScore[spam_data$IsSpam == 0]
 boxplot(spam, not_spam, main = "Box Plot of Sender Score by Spam Flag", names = c("Spam", "Not Spam"))
 @
 
-The median of Sender Score for non-spam emails is higher than for spam emails, but not significantly so. What is more significant is that the lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the model rarely misidentifies actual senders as spam.
+The median of Sender Score for non-spam emails is higher than for spam emails. The lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the spam model rarely misidentifies actual senders as spam.
 
 \subsection*{(c)}
 We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
 
-<<c, echo=FALSE>>=
+<<c>>=
 t.test(spam, not_spam, var.equal = FALSE, alternative="less")
 @
 
@@ -86,8 +86,8 @@ The median of number of words for spam and non-spam emails is approximately the 
 
 We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
 
-<<ttest_words, echo=FALSE>>=
-t.test(spam_words, not_spam_words, var.equal = FALSE, alternative="less")
+<<ttest_words>>=
+t.test(spam_words, not_spam_words, var.equal = TRUE, alternative="less")
 @
 
 Since $\text{p-value}>0.1$, we can say that there is no evidence against $H_0$, so we cannot conclude any correlation between spam and number of words
@@ -112,7 +112,7 @@ Relative risk of spam with all caps vs without all caps: $\frac{\Sexpr{spam_caps
 An email in all caps is spam $\Sexpr{relative_risk}$ times more frequently than an email that is not in all caps
 
 \section{Cars}
-\subsection{(a)}
+\subsection*{(a)}
 <<2a, include=FALSE>>=
 Cylinders <- cars_data$Cylinders
 Acceleration <- cars_data$Acceleration
@@ -124,7 +124,7 @@ plot(Cylinders, Acceleration)
 
 A possible concern for further investigation of a possible association between Cylinders and Acceleration is that Cylinders is a discrete quantity with a very small range, making a normal distribution somewhat inappropriate.
 
-\subsection{(b)}
+\subsection*{(b)}
 <<2b, include=FALSE>>=
 Cylinders <- cars_data$Cylinders
 Origin <- cars_data$Origin
@@ -141,7 +141,7 @@ A couple trends to note are:
     \item all of the rare cylinder counts are concentrated in one country each, with all 5-cylinder cars all being European and 3-cylinder cars all being Japanese
 \end{itemize}
 
-\subsection{(c)}
+\subsection*{(c)}
 
 <<boxplot, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
 boxplot(mpg ~ Origin, 
@@ -155,7 +155,7 @@ legend("topleft", legend = "Sample mean", pch = 19, col = "red", bty = "n")
 @
 The plots suggest that Japanese cars are the most fuel-efficient, followed by European cars, and then lastly American cars. While Japanese and European cars are have overlapping boxes and similar means, the Japanese median mpg is noticably higher than that of the European cars. The difference between American and European cars is substantial, where the sample means are vastly different, and the boxes in the box plots do not overlap. 
 
-\subsection{(d)}
+\subsection*{(d)}
 <<2d, include=FALSE>>=
     modeli <- lm(mpg ~ Origin, data = cars_data)
     modelii <- lm(mpg ~ Origin + Cylinders, data = cars_data)
@@ -179,10 +179,10 @@ summary(modelii)
 summary(modeliii)
 @
 
-\subsection{(e)}
+\subsection*{(e)}
 Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to 0.3295 for model i and 0.6227 for model ii. 
 
-\subsection{(f)}
+\subsection*{(f)}
 \begin{itemize}
     \item Intercept (44.06): the estimated mean mpg for an American car with 0 cylinders and 0 weight. This has no practical meaning, since no car has these values.
     \item OriginEuropean (0.90): holding cylinders and weight constant, European cars average 0.90 mpg more than American cars.
@@ -191,7 +191,7 @@ Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to
     \item Weight ($-0.006$): holding origin and cylinders constant, each one-unit increase in weight decreases mean mpg by 0.006.
 \end{itemize}
 
-\subsection{(g)}
+\subsection*{(g)}
 <<modeliii, echo=FALSE, fig.height=4, fig.width=6, fig.align='center'>>=
 plot(modeliii, which = 1)
 plot(modeliii, which = 2)

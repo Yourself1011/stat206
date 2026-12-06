@@ -104,6 +104,9 @@ We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spa
 
 \begin{knitrout}
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlkwd{t.test}\hldef{(spam, not_spam,} \hlkwc{var.equal} \hldef{=} \hlnum{FALSE}\hldef{,} \hlkwc{alternative}\hldef{=}\hlsng{"less"}\hldef{)}
+\end{alltt}
 \begin{verbatim}
 ## 
 ## 	Welch Two Sample t-test
@@ -160,15 +163,18 @@ We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spa
 
 \begin{knitrout}
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlkwd{t.test}\hldef{(spam_words, not_spam_words,} \hlkwc{var.equal} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{alternative}\hldef{=}\hlsng{"less"}\hldef{)}
+\end{alltt}
 \begin{verbatim}
 ## 
-## 	Welch Two Sample t-test
+## 	Two Sample t-test
 ## 
 ## data:  spam_words and not_spam_words
-## t = -0.24505, df = 1813.8, p-value = 0.4032
+## t = -0.24795, df = 16381, p-value = 0.4021
 ## alternative hypothesis: true difference in means is less than 0
 ## 95 percent confidence interval:
-##      -Inf 1.988205
+##      -Inf 1.959848
 ## sample estimates:
 ## mean of x mean of y 
 ##  109.4529  109.8007
