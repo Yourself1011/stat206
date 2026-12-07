@@ -46,7 +46,7 @@ not_spam <- spam_data$SenderScore[spam_data$IsSpam == 0]
 boxplot(spam, not_spam, main = "Box Plot of Sender Score by Spam Flag", names = c("Spam", "Not Spam"))
 @
 
-The median of Sender Score for non-spam emails is higher than for spam emails. The lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the spam model rarely misidentifies actual senders as spam.
+The median of Sender Score for non-spam emails is higher than for spam emails. The lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the sender score is not usually low for actual senders.
 
 \subsection*{(c)}
 We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
@@ -84,10 +84,10 @@ boxplot(spam_words, not_spam_words, main = "Box Plot of Number of Words by Spam 
 The median of number of words for spam and non-spam emails is approximately the same. In fact, the quartiles, max, and min are also nearly the same.
 
 
-We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
+We use the null hypothesis that $H_0\colon\mu_{\text{spam}}=\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}\neq\mu_{\text{not spam}}$
 
 <<ttest_words>>=
-t.test(spam_words, not_spam_words, var.equal = TRUE, alternative="less")
+t.test(spam_words, not_spam_words, var.equal = TRUE, alternative="two.sided")
 @
 
 Since $\text{p-value}>0.1$, we can say that there is no evidence against $H_0$, so we cannot conclude any correlation between spam and number of words

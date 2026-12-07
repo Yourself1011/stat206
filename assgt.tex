@@ -97,7 +97,11 @@ While mean and median are very similar, the histogram is far from normally distr
 
 \end{knitrout}
 
+<<<<<<< HEAD
 The median of Sender Score for non-spam emails is higher than for spam emails. The lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the spam model rarely misidentifies actual senders as spam.
+=======
+The median of Sender Score for non-spam emails is higher than for spam emails. The lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the sender score is not usually low for actual senders.
+>>>>>>> 8777084 (sldkfjdfj)
 
 \subsection*{(c)}
 We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
@@ -159,22 +163,22 @@ From the histogram, this is not normally distributed, and is closer to uniformly
 The median of number of words for spam and non-spam emails is approximately the same. In fact, the quartiles, max, and min are also nearly the same.
 
 
-We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
+We use the null hypothesis that $H_0\colon\mu_{\text{spam}}=\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}\neq\mu_{\text{not spam}}$
 
 \begin{knitrout}
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
 \begin{alltt}
-\hlkwd{t.test}\hldef{(spam_words, not_spam_words,} \hlkwc{var.equal} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{alternative}\hldef{=}\hlsng{"less"}\hldef{)}
+\hlkwd{t.test}\hldef{(spam_words, not_spam_words,} \hlkwc{var.equal} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{alternative}\hldef{=}\hlsng{"two.sided"}\hldef{)}
 \end{alltt}
 \begin{verbatim}
 ## 
 ## 	Two Sample t-test
 ## 
 ## data:  spam_words and not_spam_words
-## t = -0.24795, df = 16381, p-value = 0.4021
-## alternative hypothesis: true difference in means is less than 0
+## t = -0.24795, df = 16381, p-value = 0.8042
+## alternative hypothesis: true difference in means is not equal to 0
 ## 95 percent confidence interval:
-##      -Inf 1.959848
+##  -3.097676  2.401989
 ## sample estimates:
 ## mean of x mean of y 
 ##  109.4529  109.8007
