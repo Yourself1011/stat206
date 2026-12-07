@@ -82,7 +82,7 @@ Here is a histogram of the sender scores:
 
 \end{knitrout}
 
-While mean and median are very similar, the histogram is far from normally distributed, so the Normality assumption is not reasonable here
+While mean and median are very similar, the histogram is far from normally distributed, with a left skew, and many scores of exactly 1, so the Normality assumption is not reasonable here
 
 \subsection*{(b)}
 
@@ -97,7 +97,7 @@ While mean and median are very similar, the histogram is far from normally distr
 
 \end{knitrout}
 
-The median of Sender Score for non-spam emails is higher than for spam emails, but not significantly so. What is more significant is that the lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the model rarely misidentifies actual senders as spam.
+The median of Sender Score for non-spam emails is higher than for spam emails. The lower quartile for Sender Score for non-spam emails is much higher than for spam emails, so the spam model rarely misidentifies actual senders as spam.
 
 \subsection*{(c)}
 We use the null hypothesis that $H_0\colon\mu_{\text{spam}}\ge\mu_{\text{not spam}}$, and the alternative hypothesis $H_A\colon\mu_{\text{spam}}<\mu_{\text{not spam}}$
@@ -205,7 +205,7 @@ Relative risk of spam with all caps vs without all caps: $\frac{0.2698314}{0.072
 An email in all caps is spam $3.7138241$ times more frequently than an email that is not in all caps
 
 \section{Cars}
-\subsection{(a)}
+\subsection*{(a)}
 
 
 \begin{knitrout}
@@ -218,9 +218,9 @@ An email in all caps is spam $3.7138241$ times more frequently than an email tha
 
 \end{knitrout}
 
-A possible concern for further investigation of a possible association between Cylinders and Acceleration is that Cylinders is a discrete quantity with a very small range, making a normal distribution somewhat inappropriate.
+The plot shows the data in the scatterplot arranged into 6 columns, with a negative correlation between Cylinders and Acceleration. A possible concern for further investigation of a possible association between Cylinders and Acceleration is that Cylinders is a discrete quantity with a very small range, so it might make more sense to treat cylinders as categorical.
 
-\subsection{(b)}
+\subsection*{(b)}
 
 
 \begin{knitrout}
@@ -244,7 +244,7 @@ A couple trends to note are:
     \item all of the rare cylinder counts are concentrated in one country each, with all 5-cylinder cars all being European and 3-cylinder cars all being Japanese
 \end{itemize}
 
-\subsection{(c)}
+\subsection*{(c)}
 
 \begin{knitrout}
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}
@@ -255,9 +255,9 @@ A couple trends to note are:
 
 
 \end{knitrout}
-The plots suggest that Japanese cars are the most fuel-efficient, followed by European cars, and then lastly American cars. While Japanese and European cars are have overlapping boxes and similar means, the Japanese median mpg is noticably higher than that of the European cars. The difference between American and European cars is substantial, where the sample means are vastly different, and the boxes in the box plots do not overlap. 
+The plots suggest that Japanese cars are the most fuel-efficient, followed by European cars, and then lastly American cars. While Japanese and European cars have overlapping boxes and similar means, the Japanese median mpg is noticeably higher than that of the European cars. The difference between American and European cars is substantial, where the sample means are vastly different, and the boxes in the box plots do not overlap. 
 
-\subsection{(d)}
+\subsection*{(d)}
 
 
 The fitted linear regression models are as follows:
@@ -346,10 +346,10 @@ The fitted linear regression models are as follows:
 \end{kframe}
 \end{knitrout}
 
-\subsection{(e)}
+\subsection*{(e)}
 Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to 0.3295 for model i and 0.6227 for model ii. 
 
-\subsection{(f)}
+\subsection*{(f)}
 \begin{itemize}
     \item Intercept (44.06): the estimated mean mpg for an American car with 0 cylinders and 0 weight. This has no practical meaning, since no car has these values.
     \item OriginEuropean (0.90): holding cylinders and weight constant, European cars average 0.90 mpg more than American cars.
@@ -358,7 +358,7 @@ Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to
     \item Weight ($-0.006$): holding origin and cylinders constant, each one-unit increase in weight decreases mean mpg by 0.006.
 \end{itemize}
 
-\subsection{(g)}
+\subsection*{(g)}
 \begin{knitrout}
 \definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}
 
@@ -376,12 +376,11 @@ Model iii is the best model, with an adjusted $R^2$ value of 0.7018, compared to
 
 \end{knitrout}
 \begin{itemize}
-    \item Clusters: the residuals vs.\ fitted plot shows clusters because the fitted values are mainly determined by the number of cylinders (8-cylinder cars near 15 mpg, 6-cylinder near 21, and 4-cylinder near 27--31).
     \item Linearity: the red line stays close to 0 with no clear curve, so this assumption appears reasonable.
     \item Constant variance: the spread of the residuals increases with the fitted values, from about $\pm 5$ for 8-cylinder cars to about $\pm 15$ for 4-cylinder cars. This shape suggests the assumption is incorrect.
     \item Normality: in the Q-Q plot, the residuals follow the line closely in the middle but deviate in the tails, so this assumption is somewhat reasonable.
     \item Outliers: observations 112, 323 and 388 have unusually large residuals and may be outliers.
-    \item Overall: linearity appears reasonable, but could be incorrect because of the non-constant variance and the Q-Q plot tails.
+    \item Overall: Linearity looks reasonable, but constant variance appears violated and normality is questionable in the tails, so p-values and CIs from model iii should be interpreted with caution.
 \end{itemize}
 
 \end{document}
